@@ -1,0 +1,16 @@
+{
+  "name": "rubik",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Root package for the Rubik's Cube project",
+  "scripts": {
+    "test": "node --test ./tests/solver-functions.test.js",
+    "test:solver": "node --test ./tests/solver-functions.test.js",
+    "test:mocha": "mocha ./tests/solver-functions.mocha.test.js",
+    "backend:dev": "npm --prefix backend run dev",
+    "start": "npm run backend:dev"
+  },
+  "devDependencies": {
+    "mocha": "^11.7.6"
+  }
+}

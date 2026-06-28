@@ -1,0 +1,8 @@
+{
+  "liveServer.settings.https": {
+    "enable": true,
+    "cert": "C:/Users/Asus/Desktop/Project/Graduate/backend/cert.pem",
+    "key": "C:/Users/Asus/Desktop/Project/Graduate/backend/key.pem",
+    "passphrase": ""
+  }
+}

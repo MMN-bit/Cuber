@@ -1,0 +1,10 @@
+# Environment variables - never commit these
+.env
+.env.local
+.env.*.local
+key.pem
+cert.pem
+node_modules/
+npm-debug.log*
+tests
+README.md

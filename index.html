@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+		<meta name="description" content="Rubik’s Cube">
+		<meta name="keywords" content="Erno Rubik’s Cube">
+		
+		<link rel="stylesheet" type="text/css" href="styles/base.css">
+		<link rel="icon" type="image/png" href="media/cuber-favicon-0064x0064.png">
+		<link rel="apple-touch-icon" href="media/cuber-favicon-0144x0144.png">
+		
+		<title>Cuber</title>
+		
+
+		<!--  Third-party frameworks and scaffolds.  -->
+
+		<script charset="utf-8" src="scripts/vendor/three.min.js"></script>
+		<script charset="utf-8" src="scripts/vendor/CSS3DRenderer.js"></script>
+		<script charset="utf-8" src="scripts/vendor/SVGRenderer.js"></script>
+		<script charset="utf-8" src="scripts/vendor/tween.min.js"></script>
+		<script charset="utf-8" src="scripts/vendor/TrackballControls.js"></script>
+		<script charset="utf-8" src="scripts/vendor/jquery.js"></script>
+		<script charset="utf-8" src="scripts/vendor/skip.js"></script>		
+		
+
+		<!--  Here are the Cube guts. Enjoy.  -->
+
+		<script charset="utf-8" src="scripts/colors.js"></script>
+		<script charset="utf-8" src="scripts/directions.js"></script>
+		<script charset="utf-8" src="scripts/queues.js"></script>
+		<script charset="utf-8" src="scripts/twists.js"></script>
+		<script charset="utf-8" src="scripts/cubelets.js"></script>
+		<script charset="utf-8" src="scripts/groups.js"></script>
+		<script charset="utf-8" src="scripts/slices.js"></script>
+		<script charset="utf-8" src="scripts/folds.js"></script>
+		<script charset="utf-8" src="scripts/cubes.js"></script>		
+		<script charset="utf-8" src="scripts/solvers.js"></script>
+		<script charset="utf-8" src="scripts/solvers/stewart.js"></script>
+		<script charset="utf-8" src="scripts/solvers/striegel.js"></script>
+		<script charset="utf-8" src="scripts/solvers/beginner.js"></script>
+		<script charset="utf-8" src="scripts/solvers/roux.js"></script>
+		<script charset="utf-8" src="scripts/algorithms.js"></script>		
+		<script charset="utf-8" src="scripts/erno.js"></script>		
+	
+
+	</head>
+	<body class="graydient">
+
+		
+		<button id="panelToggle" type="button" aria-label="Open menu">&#9776;</button>
+
+	
+		<div id="sidePanel" aria-hidden="true">
+			<div id="sidePanelInner">
+
+				<h2 class="panelSectionTitle">Algorithm library</h2>
+				<div class="panelRow">
+					<button onclick="window.location.href = 'algorithm-visualizer.html';" id="algorithmTutorialsButton" type="button">Algorithm tutorials</button>
+				</div>
+
+				<h2 class="panelSectionTitle">Shuffle</h2>
+				<div class="panelRow">
+					<button id="shuffleButton" type="button">Start Shuffle</button>
+					<button id="stopShuffleButton" type="button">Stop Shuffle</button>
+				</div>
+
+				<h2 class="panelSectionTitle">Scramble</h2>
+				<div class="panelRow">
+					<input id="scrambleInput" type="text" placeholder="Enter scramble" />
+					<button id="executeScrambleButton" type="button">Execute</button>
+				</div>
+
+				<h2 class="panelSectionTitle">Twist Speed</h2>
+				<div id="twistDurationControl">
+					<input id="twistDurationSlider" type="range" min="0" max="4" step="1" value="2" />
+					<span id="twistDurationValue">Normal</span>
+				</div>
+
+				<h2 id="solve" class="panelSectionTitle">Solving Methods</h2>
+				<div class="panelRow">
+					<button id="Beginner" type="button">Beginner</button>
+					<button id="CFOP" type="button">CFOP</button>
+					<button id="Roux" type="button">Roux</button>
+				</div>
+				<h2 id="solve" class="panelSectionTitle">Help & Language</h2>
+				<div class="panelRow">
+					<button id="hintsButton" type="button" aria-label="Hints">
+						<img src="media/faq.png" alt="Hints" />
+					</button>
+					<button onclick="window.location.href = 'indexbg.html';" id="hintsButton" type="button" aria-label="BG">
+						<img src="media/bulgaria.png" alt="BG" />
+					</button>
+				</div>
+				
+
+				<div id="captions"></div>
+			</div>
+		</div>
+
+		
+		<div id="hintsModal" aria-hidden="true">
+			<div id="hintsModalCard" role="dialog" aria-modal="true" aria-labelledby="hintsTitle">
+				<button id="closeHintsButton" type="button" aria-label="Close hints">x</button>
+				<h2 id="hintsTitle">What To Know</h2>
+				<ul>
+					<li>Rubiks cube notations: notations are signified with a letter representing the face to be turned (e.g., F for front, R for right).  
+					If there is an apostrophe after the letter, it indicates a counter-clockwise turn (e.g., F' means turn the front face counter-clockwise).
+					If there is a number 2 after the letter, it indicates a 180-degree turn (e.g., F2 means turn the front face twice). Check <a href="https://www.cstimer.net/" target="_blank">cstimer.net</a> for ready scrambles.
+				</li>
+					<li>Use the button 'Start Shuffle' to start a shuffling animation.</li>
+					<li>Press 'Stop Shuffle' to stop the animation before applying a solving method.</li>
+					<li>You can paste a custom scramble in the input field and press 'Execute'. <br> (It reads lowercase notations as counter-clockwise moves.)</li>
+					<li>'Beginner' is easiest to follow; 'CFOP' and 'Roux' are more complex methods. Press the corresponding button to select a method.</li>
+					<li>Rotate the cube with your left click mouse button to inspect all faces.</li>
+					<li>Move the cube in space with your right click mouse button.</li>
+				</ul>
+			</div>
+		</div>
+
+		<div id="timer">0.00s</div>
+		<div id="container"></div>
+
+	</body>
+</html>
