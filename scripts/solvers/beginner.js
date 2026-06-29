@@ -5,11 +5,7 @@ beginnerSolver.logic = function(cube){
 		if( target && target.isSolved instanceof Function ) return target.isSolved( face )
 		return false
 	}
-
-	//  =====================
-	//  Solving Methods
-	//  =====================
-
+        // Algorithms for solving the last layer of the cube using beginner's method
         function beginner(){
         var
         upCrossSolved = isSolvedSafe( cube.up.cross, UP ),

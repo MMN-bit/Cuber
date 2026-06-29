@@ -1,16 +1,10 @@
 function Solver(){
 
-	
-	
-	
 
 	this.logic = function( cube ){ return false }
 }
 
 Solver.prototype.consider = function( cube ){
-
-	
-	
 
 	if( cube === undefined ){
 
@@ -24,13 +18,7 @@ Solver.prototype.consider = function( cube ){
 	}
 
 	
-	
-	
-
 	cube.isShuffling = false
-
-	
-	
 
 	if( cube.isSolved() ){
 

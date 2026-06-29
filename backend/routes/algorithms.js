@@ -3,7 +3,7 @@ const { pool } = require('../db/pool');
 const requireAuth = require('../middleware/auth');
 
 const router = express.Router();
-
+// Returns a list of learned algorithm for the user.
 router.get('/', requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
@@ -17,7 +17,7 @@ router.get('/', requireAuth, async (req, res) => {
   }
 });
 
-
+// Marks an algorithm as learned.
 router.post('/', requireAuth, async (req, res) => {
   const { algorithm_key } = req.body;
   if (!algorithm_key || typeof algorithm_key !== 'string') {
@@ -36,7 +36,7 @@ router.post('/', requireAuth, async (req, res) => {
   }
 });
 
-
+// Removes an algorithm from the learned list.
 router.delete('/:key', requireAuth, async (req, res) => {
   const key = req.params.key;
   try {

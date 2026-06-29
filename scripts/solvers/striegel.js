@@ -9,11 +9,6 @@ striegelSolver.logic = function( cube ){
 		return false
 	}
 
-	//  =====================
-	//  Solving Methods
-	//  =====================
-    
-
 	function solveLL(){
 
         var
@@ -519,6 +514,4 @@ striegelSolver.logic = function( cube ){
 	}
 
 	if( solveLL() )  return true
-   
-
 }

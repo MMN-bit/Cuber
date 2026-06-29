@@ -42,7 +42,7 @@ function Cube( preset ){
 	this.rotationDeltaY = 0.15
 	this.rotationDeltaZ = 0
 
-
+	// Used for setting the orientation of the cube for inital viewing
 	this.cubelets = []
 	;([
 
@@ -906,30 +906,17 @@ setupTasks.push( function(){
 				updateControls()
 			}
 
-			
-			
-			
-			
-			
-
 			if( cube.isReady && !cube.isTweening() ){
 	
 				if( cube.twistQueue.isReady ){
 
-					
-					
-
 					if( cube.twistQueue.future.length === 0 ){
-
-						
-						
 
 						if( cube.isShuffling ){
 
 							cube.twistQueue.add( cube.shuffleMethod[ cube.shuffleMethod.length.rand() ])
 						}
-						
-
+				
 						else if( cube.isSolving && window.solver ){
 
 							cube.isSolving = window.solver.consider( cube )
@@ -955,9 +942,6 @@ setupTasks.push( function(){
 							if( task instanceof Function ) task()
 						}					 
 					}
-
-					
-					
 
 					else {
 						

@@ -1,37 +1,11 @@
 var erno = {
 
-	
-	
-	
-
 	version: 20131102.1337,
-
-	
-	
-
 	verbosity: 0.5,
-
-	
-	
-	
-
 	renderMode: 'css',
-
-	
-	
-	
-	
-	
-
 	state: 'setup',
 	stateFrames: 0,
 	stateHistory: [ 'setup' ],
-
-	
-	
-	
-	
-	
 
 	changeStateTo: function( stateNext ){
 
@@ -56,44 +30,23 @@ var erno = {
 		return false
 	},
 
-	
-	
-
 	states: {
-
-		
-		
-		
 
 		setup: function(){
 
 			console.log( '\nCuber', erno.version )
 			console.log( '' )
-
-		
-
-			
-			
+	
 
 			if( window.setupTasks )	setupTasks.forEach( function( task ){ task() })
 
-			
-			
-
 			setupThree()
 			setupControls()
-
-			
-			
 
 			var hash = document.location.search.substr( 1 )
 
 			if( hash.charAt( hash.length - 1 ) === '/' ) hash = hash.substr( 0, hash.length - 1 )
 			hash = hash.charAt( 0 ).toUpperCase() + hash.substr( 1, hash.length )
-
-			
-			
-			
 
 			window.cube = new Cube( hash )
 			$( '#panelToggle' ).click( function(){
@@ -160,7 +113,7 @@ var erno = {
 				}
 			})
 			$( document ).keydown( function( event ){
-
+				// close with escape key
 				if( event.keyCode === 27 ){
 					$( '#hintsModal' ).removeClass( 'open' ).attr( 'aria-hidden', 'true' )
 				}
@@ -189,7 +142,7 @@ var erno = {
 				executeScrambleInput( scramble )
 			})
 			$( '#scrambleInput' ).keydown( function( event ){
-				
+				// Pressing the Enter key.
 				if( event.keyCode === 13 ){
 					window.cube.isSolving = false
 					window.cube.isSolvingLL = false
@@ -285,8 +238,6 @@ var erno = {
 						text: 'Изберете алгоритъм'
 					}))
 				}
-
-
 
 				Object.keys( Algorithm.library ).forEach( function( name ){
 
@@ -405,8 +356,6 @@ var erno = {
 				window.cube.solveRoux()
 			})
 
-			
-
 			updateControls()
 			$( '#container' ).click( function(){
 
@@ -447,9 +396,6 @@ var erno = {
 		}
 	},
 
-	
-	
-
 	inspect: function(){
 
 		var 
@@ -476,19 +422,10 @@ var erno = {
 	}
 }
 
-    
-   
-  
- 
-
 function setupThree(){
 
-	
-
 	window.scene = new THREE.Scene()
-
-	
-	
+		
 	var
 	FIELD_OF_VIEW = 45,
 	WIDTH         = window.innerWidth,

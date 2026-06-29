@@ -14,7 +14,7 @@ RouxSolver.logic = function( cube ){
 	targetCubelet_partnerFace_direction,
 	targetCubelet_partnerFace_color
 
-
+	
 	function isSolvedSafe( target, face ){
 
 		if( target && target.isSolved instanceof Function ) return target.isSolved( face )
@@ -178,7 +178,7 @@ RouxSolver.logic = function( cube ){
 	}
 
 
-	//  Return the Direction that a given centre colour lives on.
+	//  Alignemt of edge pieces and their slots
 
 	function getPartnerFaceOriginDirection( color ){
 
@@ -194,7 +194,7 @@ RouxSolver.logic = function( cube ){
 	}
 
 
-	//  Second layer helpers (ported from Stewart solver)
+	//  Second layer checks
 
 	function isSecondLayerStage(){
 
