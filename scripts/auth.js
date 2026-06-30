@@ -61,7 +61,7 @@ async function unmarkLearned(algorithmKey) {
 }
 
 function applyTickToOption(key, learned) {
-  //Update dropdown in borth pages
+  //Update dropdown in both pages
   ['#algorithmSelect', '#algorithmSelectBG'].forEach(function(sel) {
     var $opt = $(sel + ' option[value="' + key + '"]');
     if (!$opt.length) return;
