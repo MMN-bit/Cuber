@@ -5,13 +5,10 @@ const isEN = PAGE === 'en';
 
 
 window.learnedAlgorithms = new Set();
-
-/* ── token helpers ───────────────────────────────────────────── */
 function getToken() { return localStorage.getItem('av_token'); }
 function setToken(t) { localStorage.setItem('av_token', t); }
 function clearToken() { localStorage.removeItem('av_token'); }
 
-/* ── HTTP helpers ────────────────────────────────────────────── */
 async function apiFetch(path, options = {}) {
   const token = getToken();
   const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
@@ -22,7 +19,6 @@ async function apiFetch(path, options = {}) {
   return data;
 }
 
-/* ── Auth actions ────────────────────────────────────────────── */
 async function register(email, password) {
   return apiFetch('/auth/register', {
     method: 'POST',
@@ -45,7 +41,6 @@ function logout() {
   showAuthPanel();
 }
 
-/* ── Learned algorithm actions ───────────────────────────────── */
 async function fetchLearnedKeys() {
   const keys = await apiFetch('/learned');
   window.learnedAlgorithms = new Set(keys);
@@ -65,9 +60,8 @@ async function unmarkLearned(algorithmKey) {
   window.learnedAlgorithms.delete(algorithmKey);
 }
 
-/* ── Dropdown tick helpers ───────────────────────────────────── */
 function applyTickToOption(key, learned) {
-  // Update both dropdowns (one will be empty on the other page — no-op)
+  //Update dropdown in borth pages
   ['#algorithmSelect', '#algorithmSelectBG'].forEach(function(sel) {
     var $opt = $(sel + ' option[value="' + key + '"]');
     if (!$opt.length) return;
